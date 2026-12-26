@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f7f6f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://mainnet.base.org https://base-rpc.publicnode.com https://ethereum-rpc.publicnode.com https://rpc.nodeflare.app/eth/public; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SlipBell · A read-only balance monitor for USDC and USDT</title><meta name="description" content="Watch a change in your USDC balance on Base or Ethereum, or USDT on Ethereum. Two public sources, no account or wallet connection.">
+<link rel="canonical" href="https://cholab.kr/slipbell/en/"><link rel="alternate" hreflang="ko" href="https://cholab.kr/slipbell/"><link rel="alternate" hreflang="en" href="https://cholab.kr/slipbell/en/"><link rel="alternate" hreflang="x-default" href="https://cholab.kr/slipbell/en/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cholab.kr/slipbell/en/"><meta property="og:site_name" content="SlipBell">
+<meta property="og:title" content="SlipBell · A read-only balance monitor for USDC and USDT"><meta property="og:description" content="Watch a change in your USDC balance on Base or Ethereum, or USDT on Ethereum. Two public sources, no account or wallet connection."><meta property="og:image" content="https://cholab.kr/slipbell/social-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../bell.svg"><link rel="stylesheet" href="../bell.css">
+<script type="module" src="../bell.js"></script></head>
+<body><div class="shell">
+<header><a href="./" class="brand"><img width="38" height="38" alt="" src="../bell.svg">SlipBell</a>
+<nav aria-label="Site menu"><a href="../" hreflang="ko" lang="ko">한국어</a>
+<a class="src" rel="noopener noreferrer" href="https://github.com/choterry77777-ux/slipbell"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> GitHub</a>
+<a class="sponsor" rel="noopener noreferrer" href="https://cholab.kr/baseslip/en/#support"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 21 3.5 12A5.7 5.7 0 0 1 12 4.8 5.7 5.7 0 0 1 20.5 12Z"/></svg>Support</a></nav></header>
+<main><section class="intro"><div class="lead"><div class="eyeline"><span class="dash"></span>FREE · READ ONLY</div>
+<h1>Waiting for a payment?<br><span>Watch this tab.</span></h1>
+<p>Watch a public address for a balance change, then check finality. No wallet connection or account needed.</p></div>
+<div class="drawing" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><span class="cross c1">+</span><span class="cross c2">+</span><span class="cross c3">+</span><img src="../ring.svg" width="225" height="185" alt=""></div></section>
+<div class="workspace"><section class="setup" aria-labelledby="set-title">
+<div class="top"><h2 id="set-title">Set up a watch</h2><button type="button" class="sample" id="demo"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M7 4v16l13-8z"/></svg>Try demo</button></div>
+<fieldset id="inputs"><legend>Network and asset</legend>
+<div class="choices">
+<label><input type="radio" name="asset" value="0" checked><span><i class="dot base" aria-hidden="true"></i><b>Base</b><small>USDC</small></span></label><label><input type="radio" name="asset" value="1" ><span><i class="dot eth" aria-hidden="true"></i><b>Ethereum</b><small>USDC</small></span></label><label><input type="radio" name="asset" value="2" ><span><i class="dot eth" aria-hidden="true"></i><b>Ethereum</b><small>USDT</small></span></label>
+</div>
+<label for="addr">Public receiving address</label>
+<input id="addr" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="130" dir="ltr" placeholder="0x…" aria-describedby="privacy">
+<p id="privacy" class="small">Use a public 0x address only. Never enter a recovery phrase or private key.</p>
+<div class="top label"><label for="goal">Expected increase</label><span>Optional</span></div>
+<div class="amount"><input id="goal" inputmode="decimal" autocomplete="off" placeholder="0.00" maxlength="32" aria-describedby="goalhint" dir="ltr"><b id="unit">USDC</b></div>
+<p class="small" id="goalhint">Measured from the starting balance of this session.</p></fieldset>
+<p id="error" class="error" role="alert" hidden></p>
+<button type="button" id="start" class="start"><span>Start watching</span><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+<p class="notice"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span id="disclose"></span></p>
+<noscript>This tool needs JavaScript.</noscript>
+</section>
+<section class="reader" aria-labelledby="check-title">
+<div class="top"><h2 id="check-title">Balance monitor</h2><div id="status" role="status" class="state"><i></i><span id="mode">Idle</span></div></div>
+<div class="meter"><div class="caption"><span id="meterlabel">Finalized net change</span><span id="netname">Base</span></div>
+<div class="value"><strong id="change">—</strong><span id="token">USDC</span></div>
+<div class="scale"><progress max="10000" value="0" id="progress" aria-label="Progress toward target"></progress><span id="reached"></span></div>
+<p id="explain">Start a watch to see results here.</p></div>
+<dl><div><dt>Starting balance</dt><dd id="initial">—</dd></div><div><dt>Latest balance</dt><dd id="latest">—</dd></div><div><dt>Finalized balance</dt><dd id="final">—</dd></div></dl>
+<div class="readfoot"><div><b id="seen">No checks yet</b><p id="rule">Only checks while this tab is visible.</p></div><button id="next" type="button" class="light" hidden>Next step</button></div></section></div>
+<section id="changes" class="history" hidden><div class="top"><h2><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 11a8 8 0 1 1 2.5 7M4 5v6h6M12 7v5l3 2"/></svg>Changes in this tab</h2><span id="short"></span></div><ol id="rows"></ol></section>
+<aside><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 12q10-16 20 0-10 16-20 0z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><p>Several transfers can affect a balance. Check the individual transaction before acting. <a href="https://cholab.kr/baseslip/en/">Check a Base transaction<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6M8 6h10v10"/></svg></a></p></aside>
+<section id="how" class="faq"><h2>Before you start</h2><div><details><summary>Where does the address go?</summary><p>When you start, your browser contacts PublicNode plus the public Base endpoint or NodeFlare for Ethereum. Those providers can see your public address and IP. The SlipBell server never receives the address or amount. The demo makes no remote balance calls.</p></details><details><summary>Does a change prove who paid?</summary><p>A balance change can combine several transactions or hide offsetting transfers. Hitting a target cannot identify an order, sender or individual payment. Inspect the specific transaction before fulfilling an order or asking for another payment.</p></details><details><summary>How long does a watch run?</summary><p>The foreground tab refreshes about every 15 seconds on Base or every 30 seconds on Ethereum. We compare two sources at the start, after changes and at intervals. The watch pauses out of view and ends after an hour. Stopping or reloading clears the session. Conflicting or limited sources put the result on hold.</p></details><details><summary>Which assets are included?</summary><p>Only native USDC on Base or Ethereum mainnet, and USDT on Ethereum mainnet. Other tokens, including look-alikes and bridged variants, are excluded. SlipBell has no wallet signing or transaction functions.</p></details></div></section>
+</main><footer><div><b>SlipBell</b><span>An open-source tool by BaseSlip</span></div><a class="small-code" href="https://github.com/choterry77777-ux/slipbell"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> GitHub</a><a class="support-link" href="https://cholab.kr/baseslip/en/#support"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 21 3.5 12A5.7 5.7 0 0 1 12 4.8 5.7 5.7 0 0 1 20.5 12Z"/></svg>Support development<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6M8 6h10v10"/></svg></a></footer>
+</div></body></html>
