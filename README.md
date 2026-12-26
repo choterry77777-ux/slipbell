@@ -41,6 +41,10 @@ Open [the local demo](http://127.0.0.1:8000/en/#demo). No install or build step 
 node --test test/*.test.mjs
 ```
 
+## Offline data tools
+
+For a separate, offline task such as comparing two balance exports and listing changed rows, you can [request a custom tool](https://cholab.kr/make/en/) · [한국어 신청](https://cholab.kr/make/). Use fictitious examples, with no real wallet or account information. The first three eligible builds across BaseSlip are free, one per person. See the page for availability. No wallet, rating or payment required for a free build.
+
 ## Project
 
 SlipBell is part of the BaseSlip open-source project, developed with AI assistance. [Feedback and feature ideas](https://github.com/choterry77777-ux/slipbell/issues) are welcome. Use synthetic examples in public issues. Keep private logs and wallet details out of reports.
