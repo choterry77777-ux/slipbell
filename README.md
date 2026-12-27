@@ -43,7 +43,7 @@ node --test test/*.test.mjs
 
 ## Offline data tools
 
-For a separate, offline task such as comparing two balance exports and listing changed rows, you can [request a custom tool](https://cholab.kr/make/en/) · [한국어 신청](https://cholab.kr/make/). Use fictitious examples, with no real wallet or account information. The first three eligible builds across BaseSlip are free, one per person. See the page for availability. No wallet, rating or payment required for a free build.
+For a separate, offline task such as comparing two balance exports and listing changed rows, you can [request a custom tool](https://cholab.kr/make/en/) · [한국어 신청](https://cholab.kr/make/). Use fictitious examples, with no real wallet or account information. Custom tools cost 1–5 USDC. Work begins after quote acceptance and confirmation of payment or funded escrow.
 
 ## Project
 
